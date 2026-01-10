@@ -18,16 +18,16 @@ const moreButtonTmp = document.querySelector('.more-button-template');
 
 /* МЕХАНИКА */
 
-// Нужен для работы с переключателями
+
 let cardsOnPageState = [];
 
-// Первая загрузка ✅
+// первая загрузка
 
 showPreloader(preloaderTmp, videoContainer);
 showPreloader(preloaderTmp, cardsContainer);
 mainMechanics(endpoint);
 
-// осуществляется поиск ✅
+// поиск 
 form.onsubmit = (e) => {
   e.preventDefault();
   cardsContainer.textContent = '';
@@ -105,9 +105,8 @@ async function mainMechanics(endpoint) {
   }
 }
 
-/* УТИЛИТЫ */
 
-// Простой промис, чтобы легче ставить паузу ✅
+// легче ставить паузу
 
 async function delay(ms) {
   return await new Promise((resolve) => {
@@ -115,7 +114,6 @@ async function delay(ms) {
   });
 }
 
-// Промис, который резолвится, если видео целиком готово к проинрыванию без пауз
 
 async function waitForReadyVideo(video) {
   return await new Promise((resolve) => {
@@ -123,14 +121,14 @@ async function waitForReadyVideo(video) {
   });
 }
 
-// Устанавливает прелоадер на время загрузки данных ✅
+// устанавливает прелоадер на время загрузки
 function showPreloader(tmp, parent) {
   const node = tmp.content.cloneNode(true);
   parent.append(node);
   console.log('показал прелоадер');
 }
 
-// Убирает прелоадер из DOM ✅
+// убирает прелоадер из DOM
 function removePreloader(parent, preloaderSelector) {
   const preloader = parent.querySelector(preloaderSelector);
   if (preloader) {
@@ -140,7 +138,7 @@ function removePreloader(parent, preloaderSelector) {
   console.log('убрал прелоадер');
 }
 
-// Добавляет карточки в контейнер, собирая их из данных API ✅
+// добавляет в контейнер, из данных API
 function appendCards({ baseUrl, dataArray, cardTmp, container }) {
   dataArray.forEach((el) => {
     const node = cardTmp.content.cloneNode(true);
@@ -159,14 +157,14 @@ function appendCards({ baseUrl, dataArray, cardTmp, container }) {
   console.log('Сгенерировал карточки');
 }
 
-// Устанавливет внужное видео в контейнер ✅
+// устанавливет видео 
 function setVideo({ baseUrl, video, videoUrl, posterUrl }) {
   video.setAttribute('src', `${baseUrl}${videoUrl}`);
   video.setAttribute('poster', `${baseUrl}${posterUrl}`);
   console.log('Подставил видео в основной блок');
 }
 
-// получает данные из формы и сериализует как надо ✅
+// получает данные и делает как надо
 
 function serializeFormData(form) {
   const city = form.querySelector('input[name="city"]');
@@ -182,7 +180,7 @@ function serializeFormData(form) {
   };
 }
 
-// Генерирует строку с фильтрами запросов в API в зависимости от данных из формы ✅
+// генерит строку с фильтрами в API в зависимости от данных
 function generateFilterRequest(endpoint, city, timeArray) {
   if (city) {
     endpoint += `filters[city][$containsi]=${city}&`;
@@ -196,7 +194,7 @@ function generateFilterRequest(endpoint, city, timeArray) {
   return endpoint;
 }
 
-// переключает текущее видео ✅
+// переключает видео
 function chooseCurrentVideo({
   baseUrl,
   videoData,
@@ -232,7 +230,7 @@ function chooseCurrentVideo({
   }
 }
 
-// вывожу интерфейс, когда видео не найдено ✅
+// выводит интерфейс, если видео нет
 function showError(container, errorTemplate, errorMessage) {
   const node = errorTemplate.content.cloneNode(true);
   node.querySelector('.error__title').textContent = errorMessage;
@@ -240,7 +238,6 @@ function showError(container, errorTemplate, errorMessage) {
   console.log('показал, ошибку');
 }
 
-// вывожу больше видео, если в пагинации больше страниц, чем показано
 
 function showMoreCards({
   dataArray,
@@ -255,10 +252,10 @@ function showMoreCards({
   // добавить кнопку из темплейта в конец списка карточек
   const button = buttonTemplate.content.cloneNode(true);
   cardsContainer.append(button);
-  // Выберем добавленный элемент по селектору и добавим слушатель клика
+  // выбер добав элем по селектору и добавим слушатель клика
   const buttonInDOM = cardsContainer.querySelector(buttonSelector);
   buttonInDOM.addEventListener('click', async () => {
-    // по клику запросим данные для следующей страницы
+    // по клику запрашивает данные для след страницы
     let currentPage = dataArray.pagination.page;
     let urlToFetch = `${initialEndpoint}pagination[page]=${(currentPage += 1)}&`;
     try {
